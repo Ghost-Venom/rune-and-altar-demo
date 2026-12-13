@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c090f">
 <title>Rune + Altar — Concept Storefront</title>
-<meta name="description" content="Alternative bridal, magical + mystical wares. Concept redesign running on live Rune + Altar product data.">
+<meta name="description" content="Spooky bamboo for kids + grown-ups, magical + mystical wares. Concept redesign running on live Rune + Altar product data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
@@ -416,7 +416,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;background:rgba(7,5,9,.7
     <div>
       <div class="kick" id="heroKick">Newest drop</div>
       <h1 id="heroTitle">Rune <em>+</em> Altar</h1>
-      <p class="lede" id="heroLede">Alternative bridal, spooky bamboo for kids + grown-ups, and boots with bite. Made in small batches. You are welcome here.</p>
+      <p class="lede" id="heroLede">Spooky bamboo for kids + grown-ups, and boots with bite. Made in small batches. You are welcome here.</p>
       <div class="cta">
         <button class="btn" id="heroShop">Shop the drop</button>
         <button class="btn ghost" data-nav="rts">Ready to ship</button>
@@ -483,13 +483,12 @@ footer{border-top:1px solid var(--line);margin-top:80px;background:rgba(7,5,9,.7
   <div class="foot">
     <div>
       <div class="big">Rune + Altar</div>
-      <p style="color:var(--muted);max-width:360px">Alternative bridal, spooky bamboo for kids + grown-ups, and boots with bite. You are welcome here.</p>
+      <p style="color:var(--muted);max-width:360px">Spooky bamboo for kids + grown-ups, and boots with bite. You are welcome here.</p>
     </div>
     <div>
       <h5>Shop</h5>
       <a href="https://www.runeandaltar.com/pages/contact" target="_blank" rel="noopener">Contact</a>
       <a href="https://www.runeandaltar.com/pages/purchase-terms" target="_blank" rel="noopener">Policies + purchase terms</a>
-      <a href="https://www.runeandaltar.com/collections/rune-atlar-bridal" target="_blank" rel="noopener">Bridal packages + design</a>
     </div>
     <div>
       <h5>Follow the coven</h5>
@@ -528,7 +527,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;background:rgba(7,5,9,.7
 {
 'use strict';
 const STORE = 'https://www.runeandaltar.com';
-const ANNOUNCE = ['You are welcome here', 'Ready to ship orders go out in 10–14 days during the flash sale', 'Matching kids + adult sets', 'Bamboo · soft · spooky year round', 'Alternative bridal packages + custom design'];
+const ANNOUNCE = ['You are welcome here', 'Ready to ship orders go out in 10–14 days during the flash sale', 'Matching kids + adult sets', 'Bamboo · soft · spooky year round', 'Kids + adult boots with bite'];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '$' + (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0);
@@ -610,7 +609,7 @@ function model(p, i) {
   return {
     id: p.id, handle: p.handle, title: cleanTitle(p.title), cat, shoe,
     images: p.images.map(x => x.src), variants, sizes: all, availSizes: avail,
-    kids, adult, family: kids && adult, bridal: tags.includes('bridal'), rts, preorder: !rts,
+    kids, adult, family: kids && adult, rts, preorder: !rts,
     min: Math.min(...prices), max: Math.max(...prices), inStock: variants.some(v => v.available),
     date: Date.parse(p.published_at || p.created_at) || 0, order: i, desc,
     words: new Set(tl.replace(/[^a-z0-9 ]/g, ' ').split(' ').filter(w => w.length > 3 && !STOP.has(w))),
@@ -625,7 +624,7 @@ function sizeSummary(p) {
 }
 
 /* ---------- search ---------- */
-const SYN = { dress:'twirl', dresses:'twirl', shirt:'boxy', shirts:'boxy', tee:'boxy', boots:'boot', shoes:'boot', shoe:'boot', leggings:'bikers', wedding:'bridal', bride:'bridal', xmas:'christmas', baby:'kids', toddler:'kids', kid:'kids', matching:'kids' };
+const SYN = { dress:'twirl', dresses:'twirl', shirt:'boxy', shirts:'boxy', tee:'boxy', boots:'boot', shoes:'boot', shoe:'boot', leggings:'bikers', xmas:'christmas', baby:'kids', toddler:'kids', kid:'kids', matching:'kids' };
 const terms = q => q.toLowerCase().replace(/[^a-z0-9/\s]/g, ' ').split(/\s+/).filter(t => t.length > 1);
 function score(p, ts) {
   let sc = 0;
@@ -685,7 +684,7 @@ function writeURL() {
 }
 
 /* ---------- filtering ---------- */
-const WHO = { all: () => true, kids: p => p.kids, adult: p => p.adult, family: p => p.family, bride: p => p.bridal };
+const WHO = { all: () => true, kids: p => p.kids, adult: p => p.adult, family: p => p.family, boots: p => p.cat === 'Boots' };
 function passes(p, skip) {
   if (skip !== 'saved' && S.saved && !saved.has(p.id)) return false;
   if (skip !== 'who' && !WHO[S.who || 'all']?.(p)) return false;
@@ -729,7 +728,7 @@ function sizeHTML() {
     <div style="margin-top:16px"><label class="toggle"><span>Only show sizes in stock</span><input type="checkbox" data-f="stock" ${S.stock ? 'checked' : ''}></label></div>`;
 }
 function filterHTML(withSize) {
-  const whoOpts = [['all', 'Everyone'], ['kids', 'Kids + littles'], ['adult', 'Adults'], ['family', 'Matching kid + adult'], ['bride', 'Bridal']];
+  const whoOpts = [['all', 'Everyone'], ['kids', 'Kids + littles'], ['adult', 'Adults'], ['family', 'Matching kid + adult']];
   const cats = CAT_ORDER.filter(c => P.some(p => p.cat === c));
   const availOpts = [['all', 'Everything'], ['rts', 'Ready to ship'], ['mto', 'Made to order (preorder)']];
   const availTest = { all: () => true, rts: p => p.rts, mto: p => p.preorder };
@@ -764,7 +763,7 @@ function renderPills() {
   if (S.q) pills.push(['q', '', `“${S.q}”`]);
   coven.filter(m => S.members.includes(m.id)).forEach(m => pills.push(['member', m.id, 'For ' + (m.name || 'Unnamed')]));
   S.sizes.forEach(s => pills.push(['size', s, PILL_LABEL(s)]));
-  if (S.who !== 'all') pills.push(['who', '', { kids: 'Kids', adult: 'Adults', family: 'Matching kid + adult', bride: 'Bridal' }[S.who]]);
+  if (S.who !== 'all') pills.push(['who', '', { kids: 'Kids', adult: 'Adults', family: 'Matching kid + adult', boots: 'Boots' }[S.who]]);
   S.cats.forEach(c => pills.push(['cat', c, c]));
   if (S.avail !== 'all') pills.push(['avail', '', S.avail === 'rts' ? 'Ready to ship' : 'Made to order']);
   if (S.drop) pills.push(['drop', '', DROPS.find(d => d.handle === S.drop)?.short || S.drop]);
@@ -836,8 +835,8 @@ function pickImg(test) { const p = P.find(x => x.inStock && test(x) && x.images[
 function renderFor() {
   if (!P.length) return;
   usedPick = new Set(heroIds);
-  const rows = [['bride', 'The bride', 'Alternative bridal'], ['adult', 'Me', 'Adult sizes XS–3X'], ['kids', 'The littles', 'Baby to teen'], ['family', 'Matching', 'Kid + adult sets']];
-  const order = ['adult', 'kids', 'family', 'bride'];
+  const rows = [['boots', 'Boots', 'Combats + bikers, kid + adult'], ['adult', 'Me', 'Adult sizes XS–3X'], ['kids', 'The littles', 'Baby to teen'], ['family', 'Matching', 'Kid + adult sets']];
+  const order = ['adult', 'kids', 'family', 'boots'];
   rows.forEach(r => r.push(pickImg(p => WHO[r[0]](p) && (r[0] !== 'adult' || !p.kids) && (r[0] !== 'kids' || !p.adult))));
   $('#forRow').innerHTML = rows.sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0])).map(([w, t, s, im]) => `<button class="forc${S.who === w ? ' on' : ''}" data-who="${w}">${IMG(im, 500, '')}<span><b>${t}</b><small>${s} · ${P.filter(p => p.inStock && WHO[w](p)).length}</small></span></button>`).join('');
 }
@@ -883,7 +882,7 @@ function renderRails() {
   $('#recentSec').hidden = !rec.length;
   $('#recRail').innerHTML = rec.map(p => card(p, [], true)).join('');
 }
-const shortDrop = t => t.replace(/atlar/ig, 'Altar').replace(/celstial/ig, 'Celestial').replace(/\s*[-–]\s*grab an extra!?/i, '').split(/[!:]/)[0].replace(/\s+/g, ' ').trim().replace(/^ALL ITEMS IN PRODUCTION/i, 'In production now').replace(/\bDROPS\b/, 'Drops').slice(0, 44);
+const shortDrop = t => t.replace(/atlar/ig, 'Altar').replace(/celstial/ig, 'Celestial').replace(/\s*[-–]\s*grab an extra!?/i, '').split(/[!:]/)[0].replace(/\s+/g, ' ').trim().replace(/^ALL ITEMS IN PRODUCTION/i, 'In production now').replace(/\bDROPS\b/, 'Drops').replace(/\s*\+\s*Bridal\b/i, '').slice(0, 44);
 
 /* ---------- quick view ---------- */
 let QV = null;
